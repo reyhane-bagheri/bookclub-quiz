@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>بوک‌کلاب | کتاب بعدی من</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:clamp(12px,6vw,72px) 12px;background:#e6e9de;color:#203e34;font:17px/1.85 Vazirmatn,Tahoma,sans-serif}
+main{max-width:680px;margin:auto;background:#fffdf6;border:1px solid #c1c6b7;border-radius:20px;overflow:hidden;box-shadow:0 12px 0 -7px #f7f5e9,0 13px 0 -7px #b8bfaf,0 20px 56px #263e3120}
+header{position:relative;background:#234b40;color:#fff4d8;font-size:20px;font-weight:800;padding:20px clamp(20px,5vw,46px)}
+header:after{content:"";position:absolute;left:36px;top:0;width:22px;height:40px;background:#f4ae75;clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%)}
+section{padding:24px clamp(18px,5vw,46px) 36px}
+small{display:block;color:#54685b;font-weight:600}
+progress{display:block;appearance:none;width:100%;height:5px;border:0;border-radius:8px;overflow:hidden;background:#e5e9db;margin:8px 0 24px;color:#a85132}
+progress::-webkit-progress-bar{background:#e5e9db}progress::-webkit-progress-value{background:#a85132}progress::-moz-progress-bar{background:#a85132}
+h1{font-size:clamp(25px,4.5vw,38px);line-height:1.55;margin:0 0 20px}h1:focus{outline:none}
+button{display:flex;align-items:center;gap:12px;width:100%;padding:13px 15px;margin:9px 0;border:1px solid #cbd2c4;border-radius:12px;background:#fffef9;color:inherit;font:inherit;text-align:start;cursor:pointer}
+button:before{content:"";flex:none;width:11px;height:11px;border:2px solid #869a84;border-radius:50%}
+button:hover,button:focus-visible{background:#edf3e6;border-color:#42735e}button:focus-visible{outline:2px solid #42735e;outline-offset:2px}
+.back{width:auto;border:0;background:transparent;color:#4f6759;font-size:15px;text-decoration:underline}.back:before{display:none}
+blockquote{border-inline-start:4px solid #bc714c;margin:18px 0;padding:16px;background:#f4efdf;border-radius:6px}h2{font-size:21px}
+</style>
+<main><header>باشگاه کتاب‌خوانی</header><section id="page"></section></main>
+<script>
+const questions=[
+['این دفعه کتاب کوتاه می‌چسبه یا بلند؟',['کوتاه؛ دلم می‌خواد زود تمومش کنم.','بلند؛ دوست دارم یه مدت توی دنیای کتاب بمونم.','اگه جذبم کنه، حجمش مهم نیست.']],
+['دوست داری این بار سراغ ادبیات کجا بری؟',['ادبیات روسیه رو دوست دارم؛ یه حال‌وهوای تلخ و درون‌نگر می‌خوام.','دلم می‌خواد بیشتر از ادبیات جهان بخونم.','این دفعه یه قصه نزدیک‌تر به ایران می‌خوام.','کشورش مهم نیست؛ ببینم قصه‌ش چیه.']],
+['داستانِ حاشیهٔ جنگ چطور؟ مثلاً زندگی یه خانواده وقتی شهرش اشغال شده.',['آره، بیشتر از خود نبرد، آدم‌های پشت جبهه برام جالبن.','اتفاقاً خود درگیری و کشمکش قدرت رو بیشتر دوست دارم.','این بار دلم می‌خواد از فضای جنگ دور باشم.','برام فرقی نداره.']],
+['کدوم بیشتر وسوسه‌ت می‌کنه؟',['یه دنیای عجیب با قانون‌های خودش','یه راز یا نقشه که بخوام تهش رو دربیارم','زندگی آدما و چیزایی که به هم نمی‌گن','یه ماجرای واقعی یا چیزی که به کارم بیاد','یه قصه که با زبان و شکل روایت بازی کنه']]
+];
+// Length and thematic preferences are combined before the final choice.
+const books=[
+['قلعه اوترانتو',0,1,2,0,'یه قصر قدیمی که انگار خودش هم یه راز داره'],
+['نگهبانان! نگهبانان!',2,1,2,0,'یه دسته نگهبان دست‌وپاچلفتی که باید شهر رو از شر اژدها خلاص کنن'],
+['تلماسه',1,1,1,0,'سیاره‌ای که آب توش کمیابه و همه چشمشون دنبال ادویه‌شه'],
+['دروغ‌های لاک لامورا',1,1,2,1,'یه دارودسته که کل هنرشون گول زدن پولدارهاست'],
+['دختر گمشده',1,1,2,1,'یه ازدواج که هر طرفش داستان خودش رو تعریف می‌کنه'],
+['موج پنجم',1,1,0,0,'دختری که وسط حملهٔ بیگانه‌ها دنبال برادرشه'],
+['Dungeon Crawler Carl',1,1,2,0,'یه آدم و یه گربه که گیر یه بازی مرگبار افتادن'],
+['دفاع | The Defence',2,1,2,1,'وکیلی که جون خانواده‌ش به نتیجهٔ دادگاه بنده'],
+['کتاب‌دزد',1,1,0,2,'دختری که وسط جنگ به کتاب‌ها پناه می‌بره'],
+['ماه پنهان است',0,1,0,2,'مردم یه شهر کوچیک که باید با اشغال شدن شهرشون کنار بیان'],
+['سفر به انتهای شب',1,0,0,4,'یه همسفر تلخ‌زبون که از جنگ و آدم‌ها شاکیه'],
+['اطلس ابر',1,1,3,4,'چند قصه که از قرن‌های مختلف به هم چشمک می‌زنن'],
+['Stiff',2,1,2,3,'یه کنجکاوی عجیب دربارهٔ اینکه بدن آدم بعد از مرگ چه کمکی به علم می‌کنه'],
+['سبک‌ها و مهارت‌های ارتباطی',2,3,2,3,'اینکه چرا گاهی دو نفر از یه جمله دو تا برداشت دارن'],
+['جنگ تریاک',2,1,1,3,'اینکه تجارت چطور پای کشورها رو به جنگ باز می‌کنه'],
+['پرتقال کوکی',0,0,2,4,'یه راوی که حتی برای حرف زدن هم قانون خودش رو داره'],
+['رویای مردان ایرانی',0,2,3,2,'چند داستان کوتاه که به هم وصل می‌شن'],
+['بعد سگم برمی‌گردد پیشم',0,1,2,2,'یه نمایشنامه که می‌تونی دیالوگ‌هاش رو با یه نفر دیگه بلند بخونی'],
+['تانگوی شیطان',0,0,2,4,'یه آبادی بارون‌خورده و آدم‌هایی که دلشون رو به برگشتن یه نفر خوش کردن']
+];
+const extraQuestions=[
+ ['چه ریتمی باعث می‌شه کتاب رو زمین نذاری؟',['هر چند صفحه یه اتفاق تازه بیفته.','آروم جلو بره تا آدم‌هاشو بشناسم.','ریتمش برام مهم نیست.'],[[3,4,5,6,7],[8,9,10,16,17,18]]],
+ ['اگه وسط قصه یه جای تلخ بخندی، چه حسی داری؟',['عاشق همین ترکیب خنده و تلخی‌ام.','ترجیح می‌دم توی حال جدی قصه بمونم.','بستگی به قصه داره.'],[[1,6,10,12],[0,2,5,8,9,17]]],
+ ['با چه جور شخصیت‌هایی زودتر همراه می‌شی؟',['کلک می‌زنن و معلوم نیست بشه بهشون اعتماد کرد.','آدمای معمولی‌ان که یه روز تو دردسر می‌افتن.','اصلاً لازم نیست شخصیت داشته باشه؛ یه موضوع واقعی هم کافیه.'],[[3,4,15],[0,5,6,8,9,17],[12,13,14]]],
+ ['با قصه‌ای که اولش یه کم گیجت می‌کنه چطوری؟',['پایه‌ام؛ کیفش به اینه که خودم تکه‌هاشو کنار هم بذارم.','این دفعه دوست دارم راحت بیفتم توی قصه.','هر دو مدل رو می‌خونم.'],[[2,4,11,15,18],[1,5,6,7,9]]],
+ ['توی جلسهٔ بعد دوست داری سر چی گپ بزنیم؟',['اگه جای شخصیت اصلی بودیم چی کار می‌کردیم؟','کی قدرت داشت و بقیه چه بهایی دادن؟','چطوری می‌شه یه حرف رو چند جور فهمید؟','چه چیزی دربارهٔ دنیای واقعی یاد گرفتیم؟'],[[3,5,7,8],[1,2,9,14,15],[4,10,11,13,16,17,18],[12,13,14]]]
+];
+const firstExtra=questions.length;
+questions.push(...extraQuestions.map(([prompt,options])=>[prompt,options]));
+const total=questions.length+1;
+const page=document.querySelector('#page');
+let answers=[];
+function shortlist(){
+ const [length,region,war,genre]=answers;
+ function score(b){const index=books.indexOf(b);const extra=extraQuestions.reduce((sum,q,i)=>sum+(q[2][answers[firstExtra+i]]?.includes(index)?2:0),0);return extra+ (b[1]===length&&length!==2?5:0)+(b[2]===region&&region!==3?3:0)+(b[3]===war&&war!==3?4:0)+(b[4]===genre?5:0)}
+ const ranked=books.slice().sort((a,b)=>score(b)-score(a));
+ return ranked.slice(0,3)
+}
+function draw(){
+ page.replaceChildren();
+ function add(tag,value){const e=document.createElement(tag);e.textContent=value;page.append(e);return e}
+ function button(label,fn){const b=add('button',label);b.onclick=fn;return b}
+ function pick(value){answers.push(value);draw()}
+ const step=answers.length;
+ add('small',step===total?'پیشنهاد بوک‌کلاب':'سؤال '+(step+1).toLocaleString('fa')+' از '+total.toLocaleString('fa'));
+ const progress=document.createElement('progress');
+ progress.max=total;
+ progress.value=Math.min(step+1,total);
+ progress.setAttribute('aria-label','پیشرفت تست');
+ page.append(progress);
+ const book=step===total?shortlist()[answers[questions.length]]:null;
+ const h=add('h1',book?book[0]:step===questions.length?'از بین این سه تا، دوست داری سر از کدوم دربیاری؟':questions[step][0]);
+ h.tabIndex=-1;
+ if(book){add('p','با جواب‌هایی که دادی، این کتاب رسید به جمع سه انتخاب آخرت. چیزی که آخر سر انتخابش کردی این بود:');add('blockquote',book[5]);add('h2','برای گپ بوک‌کلاب');add('p','بعد از خوندنش بگو کجای کتاب با چیزی که از این چند خط تو ذهنت ساخته بودی فرق داشت؟');button('دوباره بازی کنیم',()=>{answers=[];draw()})}
+ else{const options=step===questions.length?shortlist().map(b=>b[5]):questions[step][1];options.forEach((v,i)=>button(v,()=>pick(i)))}
+ if(step)button('یه سؤال برگرد عقب',()=>{answers.pop();draw()}).className='back';
+ h.focus()
+}
+draw();
+</script></html>
